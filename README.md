@@ -1,1 +1,44 @@
-# signalaid-ai
+# SignalAid AI
+
+A multi-agent emergency response coordination prototype with human responders in control.
+
+SignalAid AI turns fragmented incident reports into a structured intake, urgency assessment, resource suggestions and a responder-led coordination checklist. It is a decision-support research prototype — it does not contact emergency services, dispatch responders or replace professional judgement.
+
+## Prototype capabilities
+- Incident intake with sample scenarios for collapse, flooding and fire.
+- Four workflow agents: intake, triage, resource recommendation and coordination planning.
+- Explainable priority score and severity band.
+- Optional Gemini review note when GEMINI_API_KEY is configured.
+- Deterministic demo mode works without an API key.
+- Human validation warning on every analysis.
+
+## Stack
+React, TypeScript, Vite, Python, FastAPI, Pydantic, Google Gemini API (optional).
+
+## Run locally
+Frontend: npm install, then npm run dev.
+Backend: create a Python virtual environment, install requirements.txt, then run uvicorn backend.app.main:app --reload --port 8000.
+
+Set VITE_API_BASE_URL=http://localhost:8000 in a local .env file for the frontend. API docs are at http://localhost:8000/docs.
+
+Optional Gemini enhancement: set GEMINI_API_KEY in the backend environment. Never commit real keys. The app remains usable in rule-based demo mode without it.
+
+## Deploy
+- Vercel: import this GitHub repository; framework preset Vite, build command npm run build, output directory dist. The included vercel.json routes /api/* to the Python FastAPI function at api/index.py.
+- Render alternative: create a Blueprint from this repository using render.yaml; it hosts the FastAPI service. Set VITE_API_BASE_URL to the deployed API URL in Vercel and redeploy the frontend.
+- Add GEMINI_API_KEY only in the hosting provider environment settings if desired.
+
+## Tests
+Install pytest and httpx in addition to requirements.txt, then run pytest -q. Run npm run build for the frontend.
+
+## Architecture
+Incident report -> Intake agent -> Triage agent -> Resource agent -> Coordination agent -> Human responder validates every recommendation. Optional Gemini note provides review assistance only.
+
+## Safety and limitations
+- Do not enter real names, phone numbers, medical records or other sensitive personal data.
+- Current triage is a transparent heuristic, not a clinically or operationally validated model.
+- Recommendations may be incomplete or wrong. A qualified human must verify all information and follow official protocols.
+- No live maps, dispatch, emergency-number integrations, identity verification or real-time sensor feeds are connected.
+- In a real emergency, contact your local emergency services directly.
+
+Prepared as a concept prototype for INCEPTRIX 3.0. Research sources, scenario assumptions and evaluation evidence should be documented by the team before final submission.
