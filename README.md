@@ -6,8 +6,9 @@ SignalAid AI turns fragmented incident reports into a structured intake, urgency
 
 ## Prototype capabilities
 - Incident intake with sample scenarios for collapse, flooding and fire.
-- Multi-incident operations register with browser-local demo persistence.
-- Manual incident workflow status tracking: Reported, Under review, Response coordinated and Resolved.
+- Multi-incident operations register backed by a FastAPI incident registry API.
+- SQLAlchemy persistence supports SQLite for local development and PostgreSQL through `DATABASE_URL` for durable shared storage.
+- Manual incident workflow status tracking: Reported, Under review, Response coordinated and Resolved, persisted through the API.
 - Possible-duplicate warning for matching incident type and normalized location.
 - Four workflow agents: intake, triage, resource recommendation and coordination planning.
 - Explainable priority score and severity band.
@@ -35,13 +36,13 @@ Optional Gemini enhancement: set GEMINI_API_KEY in the backend environment. Neve
 Install pytest and httpx in addition to requirements.txt, then run pytest -q. Run npm run build for the frontend.
 
 ## Architecture
-Incident report -> Intake agent -> Triage agent -> Resource agent -> Coordination agent -> Human responder validates every recommendation -> Browser-local incident register tracks demo workflow status. Optional Gemini note provides review assistance only.
+Incident report -> Intake agent -> Triage agent -> Resource agent -> Coordination agent -> Human responder validates every recommendation -> API-backed incident register stores demo workflow status. Optional Gemini note provides review assistance only.
 
 ## Safety and limitations
 - Do not enter real names, phone numbers, medical records or other sensitive personal data.
 - Current triage is a transparent heuristic, not a clinically or operationally validated model.
 - Recommendations may be incomplete or wrong. A qualified human must verify all information and follow official protocols.
-- Operations register data is stored only in the current browser via localStorage; it is not a shared multi-user database.
+- On Vercel without `DATABASE_URL`, the API uses `/tmp` SQLite only as temporary demo storage; serverless files may be discarded between invocations. Configure a managed PostgreSQL `DATABASE_URL` for durable shared records.\n- The registry currently has no authentication or role-based authorization. Do not expose it for real or sensitive incident information; it is a public hackathon prototype API.
 - Duplicate detection is a simple exact match on incident type and location, not semantic or cross-device deduplication.
 - Status changes are manual demo actions and do not notify or dispatch anyone.
 - No live maps, dispatch, emergency-number integrations, identity verification or real-time sensor feeds are connected.
