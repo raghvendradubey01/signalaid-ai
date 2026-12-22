@@ -25,6 +25,8 @@ Backend: create a Python virtual environment, install requirements.txt, then run
 
 Set VITE_API_BASE_URL=http://localhost:8000 in a local .env file for the frontend. API docs are at http://localhost:8000/docs.
 
+Local development uses `sqlite:///./signalaid.db` by default. Set `DATABASE_URL` to a PostgreSQL SQLAlchemy URL (for example `postgresql+psycopg://...`) to use shared durable storage.
+
 Optional Gemini enhancement: set GEMINI_API_KEY in the backend environment. Never commit real keys. The app remains usable in rule-based demo mode without it.
 
 ## Deploy
@@ -42,7 +44,8 @@ Incident report -> Intake agent -> Triage agent -> Resource agent -> Coordinatio
 - Do not enter real names, phone numbers, medical records or other sensitive personal data.
 - Current triage is a transparent heuristic, not a clinically or operationally validated model.
 - Recommendations may be incomplete or wrong. A qualified human must verify all information and follow official protocols.
-- On Vercel without `DATABASE_URL`, the API uses `/tmp` SQLite only as temporary demo storage; serverless files may be discarded between invocations. Configure a managed PostgreSQL `DATABASE_URL` for durable shared records.\n- The registry currently has no authentication or role-based authorization. Do not expose it for real or sensitive incident information; it is a public hackathon prototype API.
+- On Vercel without `DATABASE_URL`, the API uses `/tmp` SQLite only as temporary demo storage; serverless files may be discarded between invocations. Configure a managed PostgreSQL `DATABASE_URL` for durable shared records.
+- The registry currently has no authentication or role-based authorization. Do not expose it for real or sensitive incident information; it is a public hackathon prototype API.
 - Duplicate detection is a simple exact match on incident type and location, not semantic or cross-device deduplication.
 - Status changes are manual demo actions and do not notify or dispatch anyone.
 - No live maps, dispatch, emergency-number integrations, identity verification or real-time sensor feeds are connected.
