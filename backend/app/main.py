@@ -12,7 +12,7 @@ from .agents import IntakeAgent, TriageAgent, ResourceAgent, CoordinationAgent, 
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 if DATABASE_URL:
-    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1)
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1).replace("postgresql://", "postgresql+psycopg://", 1)
 elif os.getenv("VERCEL"):
     # Serverless filesystem is temporary. Configure DATABASE_URL for durable shared records.
     DATABASE_URL = "sqlite:////tmp/signalaid-demo.db"
